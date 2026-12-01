@@ -388,6 +388,7 @@ function Builder() {
     <div className="not-prose">
       <CodeWindow
         className="my-0!"
+        title="Button editor"
         code={code}
         html={highlightHtml(code)}
         codeTab="HTML"
@@ -557,8 +558,8 @@ export function PayByBankCheckout() {
       <Row>
         <Col>
           <p>
-            Start by designing your Pay by Bank button in the builder to suit your checkout, then copy its HTML. For more design references and
-            assets, see <a href="#resources">Resources</a>.
+            Use the editor to design a Pay by Bank button that matches your checkout, then add it to your payment options. For more design
+            references and assets, see <a href="#resources">Resources</a>.
           </p>
         </Col>
         <Col sticky>

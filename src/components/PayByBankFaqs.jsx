@@ -5,24 +5,24 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react
 import { PILL_BUTTON } from '@/components/openBanking'
 import { SUPPORT_EMAIL } from '@/lib/openBanking'
 
-// Shoppers' questions, from Token.io's sample FAQs (the account and registration one left out),
-// with our own intro
+// Common questions, adapted for merchants from Token.io's sample FAQs (the account and
+// registration one left out)
 const FAQS = [
   {
     q: 'What is Pay by Bank?',
-    a: 'Pay by Bank lets you pay directly from your bank account. There’s no need to enter card details or create an account. Just select your bank, confirm the payment with your bank (we’ll redirect you there so it’s easy), and you’re done.',
+    a: 'Pay by Bank lets your shoppers pay straight from their bank account. They don’t enter card details or create an account: they select their bank, confirm the payment in their banking app, and they’re done.',
   },
   {
-    q: 'Is it safe?',
-    a: 'Yes. Every payment is authenticated by your own bank using the same security you use for mobile banking (like Face ID or fingerprint) or online banking. Your card numbers or bank account details are never shared.',
+    q: 'Is it safe for my shoppers?',
+    a: 'Yes. The shopper’s own bank authenticates every payment, with the same security they use for mobile or online banking, such as Face ID or a fingerprint. Their card numbers and bank account details are never shared.',
   },
   {
     q: 'Which banks are supported?',
-    a: 'Pay by Bank works with nearly all major UK and European banks. You’ll easily be able to find your bank listed when you select Pay by Bank at checkout.',
+    a: 'Nearly all major UK and European banks. Shoppers find theirs in the list when they choose Pay by Bank at checkout.',
   },
   {
-    q: 'Why should I use Pay by Bank instead of card?',
-    a: 'Pay by Bank is a fast, secure alternative. There are no card details to type in, no risk of card fraud, and payments confirm instantly. It’s especially useful for larger purchases, or if you prefer not to share card information online.',
+    q: 'Why offer Pay by Bank as well as cards?',
+    a: 'It’s a fast, secure alternative. Shoppers don’t type in card details, there’s no risk of card fraud, and most payments confirm within a minute or two. It suits larger purchases, and shoppers who’d rather not share card details online.',
   },
 ]
 
@@ -40,7 +40,7 @@ export function PayByBankFaqs() {
     <div className="not-prose my-8 grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-5 xl:max-w-none">
       <div className="lg:col-span-2">
         <p className="text-sm/7 text-zinc-700 dark:text-zinc-400">
-          Answers to the questions shoppers ask most about Pay by Bank. Can’t find what you’re looking for? Our team is happy to help.
+          Answers to common questions about Pay by Bank. Can’t find what you’re looking for? Our team is happy to help.
         </p>
         <a href={`mailto:${SUPPORT_EMAIL}`} className={PILL_BUTTON + ' mt-4'}>
           Contact us

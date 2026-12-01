@@ -51,7 +51,6 @@ import {
 } from "@/lib/openBanking";
 import {
   RETURN_MESSAGE,
-  redirectSnippet,
   sendShopper,
   sendShopperToPopup,
 } from "@/lib/redirect";
@@ -170,6 +169,19 @@ function OpenBankingPlayground({
 
 // sections: the article's chapters before Payment workflow. setup and setupSection: the chapter that
 // sits between Payment workflow and Integrate Pay by Bank (Getting started), rendered by the article
+// Step 3's code box: the redirect object from step 2's response, or its shape before then
+function redirectObject(redirect) {
+  let value = redirect
+    ? {
+        url: redirect.url,
+        method:
+          redirect.method || (redirect.parameters?.length ? "POST" : "GET"),
+        parameters: redirect.parameters || [],
+      }
+    : { url: "https://…", method: "GET", parameters: [] };
+  return `// Redirect object from the initial payment request\nconst redirect = ${JSON.stringify(value, null, 2)}`;
+}
+
 export function OpenBankingFlow({
   mode = "start",
   sections = [],
@@ -371,7 +383,7 @@ export function OpenBankingFlow({
     url: `${base}/v1/payments/${statusId || "{id}"}`,
     params: [["entityId", ENTITY_SHOWN]],
   });
-  let snippet = redirectSnippet(redirect, PAYMENT.step);
+  let snippet = redirectObject(redirect);
   let back = state.returned || (mode === "return" && Boolean(returnId));
 
   let link = (text = "Playground") => (
@@ -401,11 +413,15 @@ export function OpenBankingFlow({
       <Heading level={2} id={MODEL.id}>
         {MODEL.title}
       </Heading>
+      <p>
+        Pay by Bank is an account-to-account payment. The shopper pays straight
+        from their bank account to yours, with no card involved, and their bank
+        confirms each payment.
+      </p>
       <JourneySteps steps={PAY_BY_BANK_JOURNEY} />
       <p>
-        At checkout, the shopper approves each payment with their own bank, in
-        the three steps above. The diagram below details the API model for Pay
-        by Bank payments.
+        The diagram below shows the API model for Pay by Bank, with each request
+        linked to its step.
       </p>
       <OpenBankingTransactionFlow />
 
@@ -431,18 +447,18 @@ export function OpenBankingFlow({
           <Row>
             <Col>
               <p>
-                Send a POST request with <code>paymentBrand=ACI_INSTANTPAY</code>{" "}
-                and the shopper’s bank country. The payment comes back pending,
-                with a redirect URL for step {REDIRECT.step}.
+                Send the payment from your server with the Pay by Bank brand,{" "}
+                <code>ACI_INSTANTPAY</code>. It comes back pending, with the
+                redirect details you’ll need in step {REDIRECT.step}.
               </p>
               <p>
-                You can send it to our test environment from this page. Set the
-                amount, currency and bank country in the {link()}. For every
-                parameter, see our{" "}
+                Try it on our test environment from this page. Use the {link()}{" "}
+                to view and include the required and optional parameters, and
+                see our{" "}
                 <a href={PARAMETERS_URL} target="_blank" rel="noreferrer">
                   parameter reference
-                </a>
-                .
+                </a>{" "}
+                for the full list.
               </p>
               <h4>Properties</h4>
               <RequestProperties
@@ -537,9 +553,9 @@ export function OpenBankingFlow({
           <Row>
             <Col>
               <p>
-                Use the <code>redirect.url</code> from step {PAYMENT.step}’s
-                response to redirect the shopper in a new window. They then
-                choose their bank and confirm the payment.
+                Use the redirect details from step {PAYMENT.step} to open a new
+                window for the shopper, where they choose their bank and confirm
+                the payment.
               </p>
             </Col>
             <Col sticky>
@@ -581,16 +597,15 @@ export function OpenBankingFlow({
           <Row>
             <Col>
               <p>
-                When the shopper returns to your <code>shopperResultUrl</code>,
-                send a GET request with the payment’s <code>id</code> to get its
-                status. You can check each payment twice a minute.
+                When the shopper is back on your site, get the payment’s status
+                with its <code>id</code>. You can check each payment twice a
+                minute.
               </p>
               <p>
-                <code>000.000.000</code> means the payment succeeded.{" "}
-                <code>000.200.000</code> or <code>000.200.001</code> means it’s
-                still pending: the bank can take up to 4 hours to confirm, so
-                check again or wait for the webhook. Meanwhile, tell the shopper
-                you’ll email them once it’s confirmed, so they don’t pay twice.
+                If it’s still pending, the bank hasn’t confirmed it yet, which
+                can take up to 4 hours. Check again later or wait for the
+                webhook, and let the shopper know you’ll email them once it’s
+                confirmed, so they don’t pay twice.
               </p>
               <h4>Properties</h4>
               <RequestProperties
@@ -598,10 +613,12 @@ export function OpenBankingFlow({
                 path="/v1/payments/{id}"
                 base={base}
               />
-              <ConfirmationChart
-                rows={CONFIRMATION_TIMES}
-                source="Source: Nomupay."
-              />
+              <div className="hidden xl:block">
+                <ConfirmationChart
+                  rows={CONFIRMATION_TIMES}
+                  source="Source: Nomupay."
+                />
+              </div>
             </Col>
             <Col sticky>
               <CodeWindow
@@ -677,6 +694,12 @@ export function OpenBankingFlow({
               )}
             </Col>
           </Row>
+          <div className="xl:hidden">
+            <ConfirmationChart
+              rows={CONFIRMATION_TIMES}
+              source="Source: Nomupay."
+            />
+          </div>
         </>
       )}
 
