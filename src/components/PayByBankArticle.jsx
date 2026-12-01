@@ -62,9 +62,12 @@ const FEATURES = [
 ]
 
 // The chapters before the integration's, for the page's table of contents
-const SECTIONS = [{ id: 'features', title: 'Features' }]
+const SECTIONS = [
+  { id: 'getting-started', title: 'Getting started' },
+  { id: 'features', title: 'Features' },
+]
 
-// Getting started: Pay by Bank's own setup, after Payment workflow. Token.io's questionnaire (sent
+// Getting started: Pay by Bank's own setup, under the intro. Token.io's questionnaire (sent
 // by sales) covers the business details and logo, so the page only mentions the preferences
 const SETUP_SECTION = { id: 'getting-started', title: 'Getting started' }
 
@@ -79,7 +82,10 @@ function GettingStarted() {
       </Heading>
       <p>
         Pay by Bank has its own setup, even if you already take payments with us. To get started,{' '}
-        <a href={`mailto:${SALES_EMAIL}`}>contact our sales team</a> and tell us your <PayByBankSettings>integration preferences</PayByBankSettings>.
+        <a href={`mailto:${SALES_EMAIL}`}>contact our sales team</a> and tell us your{' '}
+        <span className="whitespace-nowrap">
+          <PayByBankSettings>integration preferences</PayByBankSettings>.
+        </span>
       </p>
     </>
   )
@@ -90,14 +96,21 @@ export function PayByBankArticle({ mode = 'start', children }) {
     <Article>
       {children}
       <h1>Pay by Bank</h1>
-      <div className="mt-6 grid grid-cols-1 items-start gap-x-16 gap-y-10 xl:max-w-none xl:grid-cols-2">
+      {/* Two columns: the intro and Getting started on the left, the picture on the right. One column:
+          the intro, the picture, then Getting started */}
+      <div className="mt-6 grid grid-cols-1 items-start gap-x-16 gap-y-10 xl:max-w-none xl:grid-cols-2 xl:grid-rows-[auto_1fr]">
         <div className="min-w-0 *:first:mt-0 *:last:mb-0">
           <p className="lead">
             Let shoppers pay straight from their bank account. They choose their bank, sign in to their banking app and approve the payment, with
             no card details to enter.
           </p>
         </div>
-        <PayByBankHero />
+        <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
+          <PayByBankHero />
+        </div>
+        <div className="min-w-0 *:first:mt-0 *:last:mb-0 xl:-mt-4">
+          <GettingStarted />
+        </div>
       </div>
 
       <Heading level={2} id="features">
@@ -106,7 +119,7 @@ export function PayByBankArticle({ mode = 'start', children }) {
       <SpecGrid items={FEATURES} />
 
       <Suspense>
-        <OpenBankingFlow mode={mode} sections={SECTIONS} setup={<GettingStarted />} setupSection={SETUP_SECTION} after={[FAQ_SECTION]} />
+        <OpenBankingFlow mode={mode} sections={SECTIONS} after={[FAQ_SECTION]} />
       </Suspense>
 
       <Heading level={2} id={FAQ_SECTION.id}>

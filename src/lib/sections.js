@@ -57,9 +57,9 @@ export const allSections = {
   ],
   // OpenBankingFlow updates this list: the chapters only, not the steps inside Integrate Pay by Bank
   '/open-banking': [
+    { id: 'getting-started', title: 'Getting started' },
     { id: 'features', title: 'Features' },
     { id: 'payment-workflow', title: 'Payment workflow' },
-    { id: 'getting-started', title: 'Getting started' },
     { id: 'integrate-pay-by-bank', title: 'Integrate Pay by Bank' },
     { id: 'faqs', title: 'FAQs' },
   ],
